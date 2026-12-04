@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIAMINES AGENCIES - FIXED PACKAGE SAVE</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',system-ui}
+body{background:radial-gradient(ellipse at 15% 10%,#30313b 0%,#191b22 42%,#111318 100%);color:#e8e8e5;padding:14px;max-width:600px;margin:0 auto;min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden}
+body>*:not(.welcome-layer){position:relative;z-index:2}
+.welcome-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.18}
+.welcome-word{position:absolute;white-space:nowrap;font-size:clamp(19px,5vw,34px);font-weight:900;letter-spacing:3px;color:#d7c8a8;text-shadow:0 0 22px rgba(211,190,151,.22);animation:welcomeBounce 17s ease-in-out infinite alternate}
+.welcome-word.w2{color:#9eb8b1;animation-duration:21s;animation-delay:-6s}
+.welcome-word.w3{color:#b4a3c7;animation-duration:24s;animation-delay:-11s}
+@keyframes welcomeBounce{0%{transform:translate(0,0) rotate(-7deg)}25%{transform:translate(38vw,19vh) rotate(4deg)}50%{transform:translate(5vw,48vh) rotate(-3deg)}75%{transform:translate(42vw,72vh) rotate(6deg)}100%{transform:translate(-4vw,88vh) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.welcome-word{animation:none}}
+a{color:#a7a9ad;text-decoration:none;font-size:13px}
+h2{margin:14px 0 4px;font-size:24px;font-weight:800;letter-spacing:1px;color:#e5e2da}
+.sub{font-size:11px;color:#a3a39d;margin-bottom:14px}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.box{border-radius:14px;padding:10px;border:1px solid;display:flex;flex-direction:column;justify-content:center;min-width:0;box-shadow:0 5px 15px rgba(0,0,0,.12)}
+.bal{background:linear-gradient(145deg,#49443b,#38352f);border-color:#716858;color:#e5d9c4}
+.dep{background:linear-gradient(145deg,#3d4850,#303940);border-color:#63717a;color:#d6e0e3}
+.pkgbox{background:linear-gradient(145deg,#414b43,#303a33);border-color:#657568;color:#d7e2d7}
+.box small{font-size:7px;font-weight:800;letter-spacing:1px;opacity:.8}
+.box b{font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.card{background:#24272c;border:1px solid #3b3e43;border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.input{width:100%;padding:12px;border-radius:10px;border:1px solid #494c50;background:#191c20;color:#eee;margin-bottom:10px;font-size:14px;outline:none}
+.input:focus{border-color:#9aa99a}
+.btn{width:100%;padding:14px;border-radius:12px;border:1px solid #718274;background:linear-gradient(135deg,#68796b,#526456);color:#f2f4ef;font-weight:800;font-size:14px;cursor:pointer}
+.pkg{border:1px solid rgba(210,210,200,.14);border-radius:20px;padding:16px;background:linear-gradient(145deg,#303238,#25282d);margin-bottom:14px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;box-shadow:0 7px 18px rgba(0,0,0,.16)}
+.pkg:last-child{margin-bottom:0}
+/* Each package has its own coordinated colour identity */
+.pkg-lion{--pkg-color:#d6b66d!important;--pkg-glow:rgba(214,182,109,.16)!important;background:linear-gradient(145deg,#393225,#24231f 72%)!important;border-color:rgba(214,182,109,.34)!important}
+.pkg-tiger{--pkg-color:#d99468!important;--pkg-glow:rgba(217,148,104,.16)!important;background:linear-gradient(145deg,#3b2b27,#252321 72%)!important;border-color:rgba(217,148,104,.34)!important}
+.pkg-cheetah{--pkg-color:#8eb9c0!important;--pkg-glow:rgba(142,185,192,.16)!important;background:linear-gradient(145deg,#26363a,#22282c 72%)!important;border-color:rgba(142,185,192,.34)!important}
+.pkg-elephant{--pkg-color:#b5a0cf!important;--pkg-glow:rgba(181,160,207,.16)!important;background:linear-gradient(145deg,#332c3d,#24232c 72%)!important;border-color:rgba(181,160,207,.34)!important}
+.pkg-lion .pkg-btn-active{background:linear-gradient(120deg,#8f7440,#c3a15c)!important;border-color:#d6b66d!important;color:#211b10!important}
+.pkg-tiger .pkg-btn-active{background:linear-gradient(120deg,#965b43,#c17d59)!important;border-color:#d99468!important;color:#21150f!important}
+.pkg-cheetah .pkg-btn-active{background:linear-gradient(120deg,#4c7982,#79aab1)!important;border-color:#8eb9c0!important;color:#102326!important}
+.pkg-elephant .pkg-btn-active{background:linear-gradient(120deg,#75618e,#9e89b8)!important;border-color:#b5a0cf!important;color:#1d1725!important}
+.pkg-lion .job-row.yes{background:rgba(214,182,109,.10);border-color:rgba(214,182,109,.2)}
+.pkg-tiger .job-row.yes{background:rgba(217,148,104,.10);border-color:rgba(217,148,104,.2)}
+.pkg-cheetah .job-row.yes{background:rgba(142,185,192,.10);border-color:rgba(142,185,192,.2)}
+.pkg-elephant .job-row.yes{background:rgba(181,160,207,.10);border-color:rgba(181,160,207,.2)}
+.pkg:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--pkg-color);border-radius:20px 0 0 20px}
+.pkg:after{content:"";position:absolute;width:170px;height:170px;right:-75px;top:-85px;border-radius:50%;background:var(--pkg-glow);filter:blur(3px);pointer-events:none}
+.pkg.active{border-color:var(--pkg-color);box-shadow:0 0 0 1px var(--pkg-color),0 12px 28px rgba(0,0,0,.2);transform:translateY(-2px)}
+.pkg-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pkg-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.pkg-animal{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;background:var(--pkg-glow);border:1px solid var(--pkg-color);font-size:29px}
+.pkg-name{font-size:16px;font-weight:900;letter-spacing:.7px;color:#eeece5}
+.pkg-desc{font-size:10px;color:#aaa9a2;margin-top:3px}
+.pkg-price{text-align:right;white-space:nowrap}
+.pkg-price strong{display:block;font-size:19px;font-weight:900;color:var(--pkg-color)}
+.pkg-price small{font-size:8px;color:#aaa9a2;font-weight:700;letter-spacing:.8px}
+.pkg-tag{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:20px;background:var(--pkg-glow);color:var(--pkg-color);font-size:9px;font-weight:800}
+.jobs-title{display:flex;justify-content:space-between;align-items:center;margin-top:15px;margin-bottom:7px;font-size:9px;color:#aaa9a2;font-weight:800;letter-spacing:1px;position:relative;z-index:1}
+.jobs-col{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;z-index:1}
+.job-row{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:8px;border-radius:10px;font-size:10px;font-weight:600;min-width:0}
+.job-row.yes{background:rgba(126,151,130,.12);border:1px solid rgba(150,177,153,.2);color:#e7ebe4}
+.job-row.no{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);color:#777a7e}
+.dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px}
+.dot.yes{background:#9aaf9b}
+.dot.no{background:#55585c}
+.pay{font-size:9px;color:#aaa9a2;white-space:nowrap}
+.pay.yes{color:#b8c9b8;font-weight:800}
+.pkg-btn{width:100%;padding:12px;border-radius:12px;border:1px solid transparent;font-weight:800;font-size:11px;cursor:pointer;margin-top:13px;position:relative;z-index:1;transition:filter .2s}
+.pkg-btn:disabled{cursor:not-allowed;opacity:.85}
+.pkg-btn-active{background:linear-gradient(135deg,#777b69,#626957);border-color:#929681;color:#f4f2e9}
+.pkg-btn-current{background:#3d4a40;color:#c8d6c9;border-color:#708473}
+.pkg-btn-upgrade{background:linear-gradient(135deg,#647b70,#50665b);border-color:#82998d;color:#f0f3ee}
+.stk{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.stk.show{display:flex}
+.stk-card{background:linear-gradient(180deg,#30343a,#22262b);border:1px solid #829487;border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center}
+.mpesa-box{background:linear-gradient(135deg,#343e37,#29332d);border:1px solid rgba(153,176,155,.3);border-radius:14px;padding:12px;margin-top:10px;text-align:center}
+@media(max-width:380px){.pkg{padding:13px}.pkg-animal{width:44px;height:44px;flex-basis:44px;font-size:25px}.pkg-price strong{font-size:16px}.jobs-col{grid-template-columns:1fr}}
+
+/* --- NEW ATTRACTIVE CARD LAYOUT --- */
+.pkg {
+  border: none !important;
+  border-radius: 24px !important;
+  padding: 20px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.pkg:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4) !important;
+}
+.pkg:before, .pkg:after {
+  display: none !important;
+}
+.pkg-lion {
+  background: linear-gradient(135deg, #FFA726, #FF9800) !important;
+}
+.pkg-tiger {
+  background: linear-gradient(135deg, #26C6DA, #00ACC1) !important;
+}
+.pkg-cheetah {
+  background: linear-gradient(135deg, #42A5F5, #1E88E5) !important;
+}
+.pkg-elephant {
+  background: linear-gradient(135deg, #AB47BC, #8E24AA) !important;
+}
+
+.pkg-head {
+  background: rgba(0,0,0,0.15) !important;
+  border-radius: 16px !important;
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+.pkg-identity {
+  gap: 12px !important;
+}
+.pkg-animal {
+  background: rgba(255,255,255,0.2) !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  border-radius: 14px !important;
+  font-size: 26px !important;
+}
+.pkg-name {
+  color: #ffffff !important;
+  font-size: 18px !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+.pkg-desc {
+  color: rgba(255,255,255,0.9) !important;
+  font-size: 11px !important;
+}
+.pkg-price strong {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+.pkg-price small {
+  color: rgba(255,255,255,0.8) !important;
+}
+.pkg-tag {
+  background: rgba(255,255,255,0.25) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 6px 12px !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(4px) !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+
+.jobs-title {
+  color: rgba(255,255,255,0.95) !important;
+  font-size: 10px !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  padding: 0 4px !important;
+}
+.jobs-col {
+  gap: 8px !important;
+}
+.job-row {
+  background: rgba(0,0,0,0.15) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+  backdrop-filter: blur(4px) !important;
+}
+.job-row.no {
+  opacity: 0.5 !important;
+}
+.job-row.yes {
+  background: rgba(255,255,255,0.1) !important;
+}
+.job-row span {
+  color: #ffffff !important;
+}
+.job-row .pay {
+  color: rgba(255,255,255,0.9) !important;
+}
+.job-row .dot.yes {
+  background: #4ade80 !important;
+  box-shadow: 0 0 8px #4ade80 !important;
+}
+.job-row .dot.no {
+  background: rgba(255,255,255,0.3) !important;
+}
+
+.pkg-btn {
+  background: rgba(0,0,0,0.25) !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  font-size: 12px !important;
+  margin-top: 16px !important;
+  backdrop-filter: blur(4px) !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.pkg-btn:hover:not(:disabled) {
+  background: rgba(0,0,0,0.4) !important;
+  transform: scale(1.02) !important;
+}
+.pkg-btn:disabled {
+  background: rgba(0,0,0,0.1) !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: rgba(255,255,255,0.4) !important;
+}
+.pkg.active {
+  box-shadow: 0 0 0 4px #ffffff, 0 15px 40px rgba(0,0,0,0.4) !important;
+}
+</style>
+<script>
+(function(){
+  try{
+    var raw=localStorage.getItem('DIAMINES_CURRENT');
+    if(raw) window.__PRE=JSON.parse(raw);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<div class="welcome-layer" aria-hidden="true">
+  <span class="welcome-word" style="left:-12%;top:7%">WELCOME TO DIAMINES AGENCIES</span>
+  <span class="welcome-word w2" style="left:8%;top:39%">WELCOME TO DIAMINES AGENCIES</span>
+  <span class="welcome-word w3" style="left:-8%;top:73%">WELCOME TO DIAMINES AGENCIES</span>
+</div>
+<a href="dashboard.html" id="dashLink">← Dashboard</a>
+<h2>DIAMINES AGENCIES</h2>
+<p class="sub">Choose your package and manage your membership</p>
+
+<div class="top">
+  <div class="box bal"><small>💰 BALANCE</small><b id="mainBal">KES 0</b></div>
+  <div class="box dep"><small>📊 TOTAL DEPOSIT</small><b id="totalDep">KES 0</b></div>
+  <div class="box pkgbox"><small>📦 PACKAGE</small><b id="curPkg">NONE</b></div>
+</div>
+<div id="statusBox"></div>
+
+<div class="card">
+  <h4 style="font-size:12px;margin-bottom:12px">💳 Deposit via M-Pesa</h4>
+  <div class="mpesa-box">
+    <b style="color:#4ade80;font-size:12px">SEND MONEY TO:</b><br>
+    <b style="color:#fbbf24;font-size:20px;letter-spacing:1px">0748374704</b>
+    <p style="color:#e5e7eb;font-size:11px;margin-top:6px;line-height:1.6">1. M-Pesa → Send Money<br>2. Number: <b>0748374704</b><br>3. Enter Amount (Min 100)<br>4. Copy Code e.g SH...</p>
+  </div>
+  <input id="depPhone" class="input" type="tel" placeholder="Your M-Pesa Number e.g 07..." style="margin-top:12px">
+  <input id="depCode" class="input" type="text" placeholder="M-Pesa Code e.g SH12AB3CD4" style="text-transform:uppercase">
+  <input id="depAmount" class="input" type="number" min="100" placeholder="Amount You Sent e.g 500">
+  <button class="btn" id="depositBtn" onclick="submitManualDeposit()">✅ SUBMIT FOR APPROVAL</button>
+  <small style="color:#a6aaa5;font-size:10px;display:block;margin-top:8px;text-align:center">Your deposit request will be reviewed after submission.</small>
+</div>
+
+<div class="card">
+  <h4 style="font-size:12px;margin-bottom:10px">🦁 Animal Packages</h4>
+  <div id="pkgList"></div>
+</div>
+
+<div class="stk" id="succModal">
+  <div class="stk-card" style="border-color:#00e676">
+    <h3 id="succTitle" style="color:#00e676">Success!</h3>
+    <p id="succMsg" style="font-size:11px;color:#8b8ba7"></p>
+    <b id="succCode" style="font-size:12px;color:#facc15"></b>
+    <div style="margin-top:12px"><button id="succOkBtn" style="width:100%;padding:10px;border-radius:10px;border:none;background:#00e676;color:#000;font-weight:800">OKAY</button></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB6QxzDFhIIHwt6TTZla6g4m-FaJdMol6M",
+  authDomain: "diamines-agencies.firebaseapp.com",
+  projectId: "diamines-agencies",
+  storageBucket: "diamines-agencies.firebasestorage.app",
+  messagingSenderId: "438413306857",
+  appId: "1:438413306857:web:3c7f736794be6a49b0f978"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+let currentUser=null;
+let currentData=window.__PRE||null;
+let isActivating=false;
+let unsubEmail=null;
+
+function getUser(){
+  try{return JSON.parse(localStorage.getItem("DIAMINES_CURRENT")||"null")}
+  catch(e){return null}
+}
+function getEmail(){
+  if(currentData?.email) return String(currentData.email).toLowerCase().trim();
+  return String(getUser()?.email||"").toLowerCase().trim();
+}
+function getBal(){
+  let e=getEmail();
+  let fb=currentData?.balance!==undefined?Number(currentData.balance)||0:0;
+  let local=Number(localStorage.getItem("DIAMINES_BAL_"+e)||0)||0;
+  return Math.max(fb,local);
+}
+function getDep(){
+  let e=getEmail();
+  let fb=currentData?.totalDeposit!==undefined?Number(currentData.totalDeposit)||0:0;
+  let local=Number(localStorage.getItem("DIAMINES_TOTAL_DEPOSIT_"+e)||0)||0;
+  return Math.max(fb,local);
+}
+
+(function instant(){
+  try{
+    let d=window.__PRE;
+    if(d){
+      document.getElementById('mainBal').innerText="KES "+Number(d.balance||0).toLocaleString();
+      document.getElementById('totalDep').innerText="KES "+Number(d.totalDeposit||0).toLocaleString();
+      document.getElementById('curPkg').innerText=d.package?(d.package.toUpperCase()):"NONE";
+    }
+  }catch(e){}
+})();
+
+onAuthStateChanged(auth,async(user)=>{
+  let pre=window.__PRE;
+  if(!user&&!pre){
+    if(!getUser()?.email) location.href="login.html";
+    return;
+  }
+  let email=(user?.email||pre?.email||"").toLowerCase();
+  currentUser=user;
+  if(!email) return;
+  try{
+    if(unsubEmail) unsubEmail();
+    unsubEmail=onSnapshot(doc(db,"users",email),(snap)=>{
+      if(snap.exists()){
+        let data=snap.data();
+        data.email=data.email||email;
+        currentData={...(currentData||{}),...data};
+        try{localStorage.setItem('DIAMINES_CURRENT',JSON.stringify(currentData))}catch(e){}
+        render();
+      }
+    });
+    if(user?.uid){
+      let snap=await getDoc(doc(db,"users",user.uid));
+      if(snap.exists()){
+        let data=snap.data();
+        currentData={...(currentData||{}),...data};
+        render();
+      }
+    }
+  }catch(e){}
+  render();
+});
+
+let allJobsList=[
+  {id:"writings",name:"Writings",pay:25,icon:"✍️"},
+  {id:"editing",name:"Editing",pay:40,icon:"📝"},
+  {id:"transcription",name:"Transcription",pay:65,icon:"🎧"},
+  {id:"translation",name:"Translation",pay:85,icon:"🌍"},
+  {id:"digital",name:"Digital Marketing",pay:110,icon:"📢"},
+  {id:"affiliate",name:"Affiliate Marketing",pay:95,icon:"🛒"},
+  {id:"gaming",name:"Gaming",pay:150,icon:"🎮"}
+];
+
+let packages=[
+  {id:"lion",name:"LION",animal:"🦁",price:1000,color:"#facc15",glow:"rgba(250,204,21,.13)",desc:"Cub",daily:5,earning:"KES 150/day",allowed:["digital","affiliate","writings"]},
+  {id:"tiger",name:"TIGER",animal:"🐯",price:2500,color:"#ff8c00",glow:"rgba(255,140,0,.13)",desc:"Hunter",daily:10,earning:"KES 500/day",allowed:["digital","affiliate","writings","editing"]},
+  {id:"cheetah",name:"CHEETAH",animal:"🐆",price:3500,color:"#00e5ff",glow:"rgba(0,229,255,.13)",desc:"Elite",daily:20,earning:"KES 1500/day",allowed:["digital","affiliate","writings","editing","transcription","translation"]},
+  {id:"elephant",name:"ELEPHANT",animal:"🐘",price:5500,color:"#a78bfa",glow:"rgba(167,139,250,.13)",desc:"KING",daily:30,earning:"KES 4500/day",allowed:["digital","affiliate","writings","editing","transcription","translation","gaming"]}
+];
+let selectedPkg=packages[0];
+
+function getCurrentPkgObj(){
+  let sources=[
+    currentData?.package,currentData?.packageName,window.__PRE?.package,
+    localStorage.getItem("DIAMINES_PACKAGE_"+getEmail()),
+    localStorage.getItem("DIAMINES_PACKAGE")
+  ];
+  let raw="";
+  for(let s of sources){
+    if(s&&String(s).toLowerCase()!=="none"){raw=String(s);break}
+  }
+  raw=raw.toLowerCase();
+  let found=packages.find(x=>raw.includes(x.id));
+  if(found) return found;
+  let dep=getDep();
+  if(dep>=5500) return packages.find(x=>x.id==="elephant");
+  if(dep>=3500) return packages.find(x=>x.id==="cheetah");
+  if(dep>=2500) return packages.find(x=>x.id==="tiger");
+  if(dep>=1000) return packages.find(x=>x.id==="lion");
+  return null;
+}
+function isDashboardLocked(){return !getCurrentPkgObj()}
+function updateDashboardLock(){
+  let e=getEmail();
+  if(!e) return;
+  localStorage.setItem("DIAMINES_DASHBOARD_ALLOWED_"+e,isDashboardLocked()?"false":"true");
+}
+document.getElementById("dashLink").addEventListener("click",(ev)=>{
+  if(isDashboardLocked()){
+    ev.preventDefault();
+    alert("🔒 Activate package first!");
+    return false;
+  }
+});
+
+window.render=()=>{
+  document.getElementById("mainBal").innerText="KES "+getBal().toLocaleString();
+  document.getElementById("totalDep").innerText="KES "+getDep().toLocaleString();
+  let cur=getCurrentPkgObj();
+  document.getElementById("curPkg").innerText=cur?cur.animal+" "+cur.name:"NONE";
+  if(cur){
+    document.getElementById("statusBox").innerHTML=`<div style='background:#064e3b;border:1px solid #22c55e;border-radius:12px;padding:12px;text-align:center'><b style='color:#22c55e'>✅ ACTIVE - ${cur.animal} ${cur.name}</b></div>`;
+  }else{
+    document.getElementById("statusBox").innerHTML=`<div style='background:#7a4a00;border:1px solid #facc15;border-radius:12px;padding:10px;text-align:center;font-size:11px;color:#facc15'>🔒 Not active - Deposit & activate</div>`;
+  }
+  updateDashboardLock();
+
+  let html="";
+  packages.forEach(p=>{
+    let currPkg=getCurrentPkgObj();
+    let isCurrent=currPkg&&currPkg.id===p.id;
+    let isLower=currPkg&&p.price<currPkg.price;
+    let diff=currPkg?p.price-currPkg.price:p.price;
+    let label="";
+    let btnClass="pkg-btn-active";
+    let btnText=`🔓 ACTIVATE ${p.name} - KES ${p.price.toLocaleString()}`;
+    let btnDisabled=false;
+
+    if(isCurrent){
+      btnClass="pkg-btn-current";
+      btnText=`✅ ${p.name} ACTIVE`;
+      btnDisabled=true;
+    }else if(isLower){
+      btnClass="pkg-btn-current";
+      btnText="🔒 LOWER PACKAGE";
+      btnDisabled=true;
+    }else if(currPkg&&diff>0){
+      label=`<span class="pkg-tag">UPGRADE BY KES ${diff.toLocaleString()}</span>`;
+      btnClass="pkg-btn-upgrade";
+      btnText=`⬆️ UPGRADE TO ${p.name} - KES ${diff.toLocaleString()}`;
+    }
+
+    let isSelected=selectedPkg.id===p.id?"active":"";
+    let sorted=[...allJobsList].sort((a,b)=>{
+      let aAcc=p.allowed.includes(a.id)?0:1;
+      let bAcc=p.allowed.includes(b.id)?0:1;
+      return aAcc-bAcc;
+    });
+
+    let jobsHtml=`<div class="jobs-title"><span>AVAILABLE TASKS</span><span>${p.allowed.length}/${allJobsList.length} UNLOCKED</span></div><div class="jobs-col">`;
+    sorted.forEach(j=>{
+      let allowed=p.allowed.includes(j.id);
+      let rowClass=allowed?"yes":"no";
+      let payClass=allowed?"yes":"";
+      let dotClass=allowed?"yes":"no";
+      let icon=allowed?"✅":"🔒";
+      jobsHtml+=`<div class="job-row ${rowClass}"><div><span class="dot ${dotClass}"></span><span>${j.icon}</span><span>${j.name}</span></div><div style="display:flex;gap:5px;align-items:center"><span class="pay ${payClass}">${allowed?`KES ${j.pay}`:""}</span><span>${icon}</span></div></div>`;
+    });
+    jobsHtml+=`</div>`;
+
+    html+=`<div class="pkg pkg-${p.id} ${isSelected}" style="--pkg-color:${p.color};--pkg-glow:${p.glow}" onclick="if(!isActivating) selectPkg('${p.id}')">
+      <div class="pkg-head">
+        <div class="pkg-identity">
+          <div class="pkg-animal">${p.animal}</div>
+          <div><div class="pkg-name">${p.name}</div><div class="pkg-desc">${p.desc} PACKAGE · ${p.earning}</div></div>
+        </div>
+        <div class="pkg-price"><strong>KES ${p.price.toLocaleString()}</strong><small>PACKAGE PRICE</small></div>
+      </div>
+      ${label}
+      ${jobsHtml}
+      <button class="pkg-btn ${btnClass}" id="btn-${p.id}" onclick="event.stopPropagation();activatePackage('${p.id}')" ${btnDisabled?'disabled':''}>${btnText}</button>
+    </div>`;
+  });
+  document.getElementById("pkgList").innerHTML=html;
+};
+
+window.selectPkg=(id)=>{
+  selectedPkg=packages.find(x=>x.id===id)||selectedPkg;
+  if(!isActivating) render();
+};
+
+document.getElementById("succOkBtn").addEventListener("click",()=>{
+  document.getElementById("succModal").classList.remove("show");
+  if(!isDashboardLocked()) location.href="dashboard.html";
+});
+
+window.submitManualDeposit=async()=>{
+  let phone=document.getElementById('depPhone').value.trim();
+  let code=document.getElementById('depCode').value.trim().toUpperCase();
+  let amount=Number(document.getElementById('depAmount').value);
+  let email=getEmail();
+
+  if(!email){alert("Login again");return}
+  if(phone.length<9){alert("Enter your M-Pesa phone number");return}
+  if(code.length<8){alert("Enter valid Mpesa code e.g SH12AB3CD4");return}
+  if(amount<100){alert("Min deposit is KES 100");return}
+
+  let btn=document.getElementById('depositBtn');
+  btn.innerText="⏳ Submitting...";
+  btn.disabled=true;
+
+  try{
+    let payload={
+      email:email,phone:phone,mpesaCode:code,amount:amount,
+      status:"pending",targetPhone:"
