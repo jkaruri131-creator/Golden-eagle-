@@ -1,0 +1,1589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIAMINES AGENCIES - Membership</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Outfit',system-ui,sans-serif;
+}
+
+body{
+background:#f4f3ec;
+color:#fff;
+padding:16px;
+max-width:750px;
+margin:auto;
+min-height:100vh;
+}
+
+a{
+color:#888;
+text-decoration:none;
+font-size:13px;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#101b35,#172b4d);
+border-radius:22px;
+padding:23px 18px;
+margin-top:12px;
+margin-bottom:18px;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+.welcome{
+font-size:24px;
+font-weight:900;
+letter-spacing:.3px;
+}
+
+.welcome span{
+color:#facc15;
+}
+
+.subtitle{
+font-size:11px;
+font-weight:700;
+letter-spacing:1.2px;
+color:#cbd5e1;
+margin-top:8px;
+}
+
+/* SUMMARY CARDS */
+
+.top{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin-bottom:17px;
+}
+
+.box{
+border-radius:15px;
+padding:13px 9px;
+border:1px solid;
+min-width:0;
+}
+
+.bal{
+background:linear-gradient(135deg,#7a4a00,#d18a00);
+border-color:#facc15;
+}
+
+.dep{
+background:linear-gradient(135deg,#123b83,#1675c9);
+border-color:#60a5fa;
+}
+
+.pkgbox{
+background:linear-gradient(135deg,#064e3b,#0a9970);
+border-color:#22c55e;
+}
+
+.box small{
+font-size:8px;
+font-weight:800;
+letter-spacing:.5px;
+display:block;
+}
+
+.box b{
+font-size:12px;
+display:block;
+margin-top:7px;
+overflow-wrap:anywhere;
+}
+
+/* STATUS */
+
+#statusBox{
+margin-bottom:14px;
+}
+
+/* GENERAL PANELS */
+
+.card{
+background:#fff;
+color:#172033;
+border:1px solid #e5e7eb;
+border-radius:20px;
+padding:17px;
+margin-top:14px;
+box-shadow:0 5px 18px rgba(0,0,0,.055);
+}
+
+.section-title{
+font-size:15px;
+font-weight:900;
+margin-bottom:12px;
+color:#172033;
+}
+
+/* M-PESA */
+
+.mpesa-box{
+background:linear-gradient(135deg,#022c22,#075b38);
+border:1px solid #16a34a;
+border-radius:15px;
+padding:16px;
+margin-top:10px;
+text-align:center;
+color:white;
+}
+
+.mpesa-number{
+color:#facc15;
+font-size:23px;
+font-weight:900;
+letter-spacing:1px;
+display:block;
+margin:5px 0;
+}
+
+.mpesa-instructions{
+color:#e5e7eb;
+font-size:11px;
+line-height:1.9;
+margin-top:8px;
+}
+
+.input{
+width:100%;
+padding:13px;
+border-radius:11px;
+border:1px solid #d1d5db;
+background:#f9fafb;
+color:#111827;
+margin-top:11px;
+font-size:14px;
+outline:none;
+}
+
+.input:focus{
+border-color:#059669;
+box-shadow:0 0 0 3px rgba(5,150,105,.1);
+}
+
+.btn{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:none;
+background:linear-gradient(135deg,#059669,#047857);
+color:white;
+font-weight:900;
+font-size:13px;
+cursor:pointer;
+margin-top:12px;
+}
+
+/* PACKAGE GRID */
+
+.pkg-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.pkg-heading h3{
+font-size:16px;
+font-weight:900;
+color:#172033;
+}
+
+.pkg-heading span{
+font-size:10px;
+color:#64748b;
+}
+
+#pkgList{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
+}
+
+/* PACKAGE CARD */
+
+.pkg{
+background:#fff;
+border:2px solid #e5e7eb;
+border-radius:21px;
+overflow:hidden;
+position:relative;
+box-shadow:0 5px 15px rgba(0,0,0,.09);
+transition:.2s;
+min-width:0;
+}
+
+.pkg.active{
+border-color:#facc15;
+box-shadow:0 6px 22px rgba(202,138,4,.2);
+}
+
+.pkg.selected{
+border-color:#0d9488;
+}
+
+/* ANIMAL HEADER */
+
+.pkg-head{
+height:145px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.pkg-animal{
+font-size:68px;
+line-height:1.2;
+filter:drop-shadow(0 4px 3px rgba(0,0,0,.15));
+}
+
+.pkg-rank{
+font-size:10px;
+font-weight:800;
+letter-spacing:1.5px;
+margin-top:5px;
+color:rgba(255,255,255,.85);
+}
+
+/* PACKAGE BODY */
+
+.pkg-body{
+padding:14px 11px 15px;
+text-align:center;
+min-height:390px;
+}
+
+.pkg-name{
+font-size:15px;
+font-weight:900;
+color:white;
+margin-bottom:8px;
+}
+
+.price{
+font-size:20px;
+font-weight:900;
+color:#ffdf55;
+margin-bottom:15px;
+}
+
+.opportunity{
+background:#ffdc53;
+color:#291d00;
+border-radius:30px;
+padding:10px 5px;
+font-size:10px;
+font-weight:900;
+margin-bottom:12px;
+white-space:nowrap;
+}
+
+/* OPPORTUNITIES */
+
+.jobs-col{
+display:flex;
+flex-direction:column;
+gap:7px;
+text-align:left;
+}
+
+.job-row{
+display:flex;
+align-items:center;
+gap:5px;
+padding:9px 7px;
+border-radius:9px;
+font-size:10px;
+font-weight:600;
+min-height:39px;
+}
+
+.job-row.yes{
+background:rgba(255,255,255,.13);
+color:white;
+}
+
+.job-row.no{
+background:rgba(0,0,0,.14);
+color:rgba(255,255,255,.48);
+}
+
+.job-icon{
+font-size:13px;
+flex-shrink:0;
+}
+
+.job-name{
+flex:1;
+line-height:1.3;
+}
+
+.job-status{
+font-size:12px;
+flex-shrink:0;
+}
+
+/* PACKAGE BUTTON */
+
+.pkg-btn{
+width:100%;
+padding:12px 5px;
+border-radius:30px;
+border:2px solid rgba(255,255,255,.65);
+font-size:11px;
+font-weight:900;
+margin-top:15px;
+cursor:pointer;
+}
+
+.pkg-btn-active{
+background:linear-gradient(135deg,#ffe45c,#f5a900);
+color:#251900;
+}
+
+.pkg-btn-current{
+background:#064e3b;
+color:#4ade80;
+border-color:#22c55e;
+}
+
+.pkg-btn-upgrade{
+background:linear-gradient(135deg,#00d084,#009e62);
+color:white;
+}
+
+.pkg-btn:disabled{
+opacity:1;
+cursor:not-allowed;
+}
+
+/* PACKAGE COLORS */
+
+.pkg-lion .pkg-head{
+background:linear-gradient(135deg,#ffdb46,#c27a00);
+}
+.pkg-lion .pkg-body{
+background:linear-gradient(180deg,#744000,#321900);
+}
+
+.pkg-tiger .pkg-head{
+background:linear-gradient(135deg,#ff7130,#c52c00);
+}
+.pkg-tiger .pkg-body{
+background:linear-gradient(180deg,#842600,#481000);
+}
+
+.pkg-cheetah .pkg-head{
+background:linear-gradient(135deg,#35c3ed,#0564a5);
+}
+.pkg-cheetah .pkg-body{
+background:linear-gradient(180deg,#075c91,#07345d);
+}
+
+.pkg-elephant .pkg-head{
+background:linear-gradient(135deg,#bb46ed,#62009e);
+}
+.pkg-elephant .pkg-body{
+background:linear-gradient(180deg,#650099,#31004d);
+}
+
+/* MODAL */
+
+.stk{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(10px);
+z-index:99;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.stk.show{
+display:flex;
+}
+
+.stk-card{
+background:linear-gradient(180deg,#1e1e3f,#12122a);
+border:1px solid #00C3A0;
+border-radius:23px;
+padding:24px;
+max-width:380px;
+width:100%;
+text-align:center;
+color:white;
+}
+
+.stk-card h3{
+font-size:21px;
+margin-bottom:12px;
+}
+
+.stk-card p{
+font-size:12px;
+color:#cbd5e1;
+line-height:1.7;
+}
+
+.modal-btn{
+width:100%;
+padding:13px;
+border-radius:11px;
+border:none;
+background:#00e676;
+color:#002b16;
+font-weight:900;
+margin-top:15px;
+cursor:pointer;
+}
+
+.footer{
+text-align:center;
+color:#94a3b8;
+font-size:10px;
+padding:25px 5px;
+}
+
+/* MOBILE */
+
+@media(max-width:380px){
+body{
+padding:10px;
+}
+
+.pkg-head{
+height:120px;
+}
+
+.pkg-animal{
+font-size:55px;
+}
+
+.pkg-body{
+padding:12px 8px;
+}
+
+.pkg-name{
+font-size:12px;
+}
+
+.price{
+font-size:17px;
+}
+
+.opportunity{
+font-size:8px;
+}
+
+.job-row{
+font-size:9px;
+padding:8px 5px;
+}
+
+.pkg-btn{
+font-size:9px;
+}
+}
+</style>
+
+<script>
+(function(){
+try{
+const raw=localStorage.getItem("DIAMINES_CURRENT");
+if(raw) window.__PRE=JSON.parse(raw);
+}catch(e){}
+})();
+</script>
+
+</head>
+
+<body>
+
+<a href="dashboard.html" id="dashLink">← Dashboard</a>
+
+<!-- WELCOME HEADER -->
+
+<div class="header">
+<h2 class="welcome">
+WELCOME, <span id="memberName">MEMBER</span> 😊
+</h2>
+
+<p class="subtitle">
+ACTIVATE YOUR ACCOUNT TO GET STARTED
+</p>
+</div>
+
+<!-- ACCOUNT SUMMARY -->
+
+<div class="top">
+
+<div class="box bal">
+<small>💰 BALANCE</small>
+<b id="mainBal">KES 0</b>
+</div>
+
+<div class="box dep">
+<small>📊 TOTAL DEPOSIT</small>
+<b id="totalDep">KES 0</b>
+</div>
+
+<div class="box pkgbox">
+<small>📦 PACKAGE</small>
+<b id="curPkg">NONE</b>
+</div>
+
+</div>
+
+<div id="statusBox"></div>
+
+<!-- M-PESA DEPOSIT -->
+
+<div class="card">
+
+<h3 class="section-title">💳 DEPOSIT VIA M-PESA</h3>
+
+<div class="mpesa-box">
+
+<b style="color:#4ade80;font-size:12px">
+SEND MONEY TO:
+</b>
+
+<span class="mpesa-number">0748374704</span>
+
+<p class="mpesa-instructions">
+1. Open M-Pesa → Send Money<br>
+2. Enter Number: <b>0748374704</b><br>
+3. Enter the amount you want to deposit<br>
+4. Copy your M-Pesa transaction code
+</p>
+
+</div>
+
+<input
+id="depPhone"
+class="input"
+type="tel"
+placeholder="Your M-Pesa Number e.g 07..."
+>
+
+<input
+id="depCode"
+class="input"
+type="text"
+placeholder="M-PESA CODE E.G SH12AB3CD4"
+style="text-transform:uppercase"
+>
+
+<input
+id="depAmount"
+class="input"
+type="number"
+min="100"
+placeholder="Amount You Sent e.g 500"
+>
+
+<button class="btn" id="depositBtn" onclick="submitManualDeposit()">
+✅ SUBMIT FOR APPROVAL
+</button>
+
+<small style="
+color:#059669;
+font-size:11px;
+font-weight:800;
+display:block;
+margin-top:12px;
+text-align:center;
+line-height:1.6">
+
+🔔 THE SYSTEM APPROVES YOUR DEPOSIT INSTANTLY IF CODES ARE VALID ✅
+
+</small>
+
+</div>
+
+<!-- PACKAGES -->
+
+<div class="card">
+
+<div class="pkg-heading">
+<h3>🦁 CHOOSE YOUR PACKAGE</h3>
+<span>4 PACKAGES</span>
+</div>
+
+<div id="pkgList"></div>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+
+<div class="stk" id="succModal">
+
+<div class="stk-card">
+
+<h3 id="succTitle" style="color:#00e676">
+Success!
+</h3>
+
+<p id="succMsg"></p>
+
+<b id="succCode" style="font-size:12px;color:#facc15;display:block;margin-top:10px"></b>
+
+<button class="modal-btn" id="succOkBtn">
+OKAY
+</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 DIAMINES AGENCIES<br>
+BUILDING OPPORTUNITIES. CREATING POSSIBILITIES.
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+getDoc,
+setDoc,
+onSnapshot,
+collection,
+addDoc,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+getAuth,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+/* FIREBASE */
+
+const firebaseConfig={
+apiKey:"AIzaSyB6QxzDFhIIHwt6TTZla6g4m-FaJdMol6M",
+authDomain:"diamines-agencies.firebaseapp.com",
+projectId:"diamines-agencies",
+storageBucket:"diamines-agencies.firebasestorage.app",
+messagingSenderId:"438413306857",
+appId:"1:438413306857:web:3c7f736794be6a49b0f978"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+
+let currentUser=null;
+let currentData=window.__PRE||null;
+let isActivating=false;
+let unsubEmail=null;
+
+
+/* USER INFORMATION */
+
+function getUser(){
+try{
+return JSON.parse(localStorage.getItem("DIAMINES_CURRENT")||"null");
+}catch(e){
+return null;
+}
+}
+
+function getEmail(){
+if(currentData?.email){
+return String(currentData.email).toLowerCase().trim();
+}
+return String(getUser()?.email||"").toLowerCase().trim();
+}
+
+function getUsername(){
+
+const d=currentData||getUser()||{};
+
+let name=
+d.username||
+d.userName||
+d.firstName||
+d.fullName||
+d.name||
+d.displayName||
+"";
+
+if(!name && d.email){
+name=d.email.split("@")[0];
+}
+
+if(!name){
+name="MEMBER";
+}
+
+return String(name).trim().split(/\s+/)[0].toUpperCase();
+}
+
+function updateWelcome(){
+document.getElementById("memberName").innerText=getUsername();
+}
+
+
+/* BALANCE */
+
+function getBal(){
+
+let e=getEmail();
+
+let fb=currentData?.balance!==undefined
+?Number(currentData.balance)||0:0;
+
+let local=Number(
+localStorage.getItem("DIAMINES_BAL_"+e)||0
+)||0;
+
+return Math.max(fb,local);
+}
+
+function getDep(){
+
+let e=getEmail();
+
+let fb=currentData?.totalDeposit!==undefined
+?Number(currentData.totalDeposit)||0:0;
+
+let local=Number(
+localStorage.getItem("DIAMINES_TOTAL_DEPOSIT_"+e)||0
+)||0;
+
+return Math.max(fb,local);
+}
+
+
+/* OPPORTUNITIES */
+
+const allJobsList=[
+
+{id:"digital",name:"DIGITAL MARKETING",icon:"📢"},
+{id:"gaming",name:"ONLINE GAMING",icon:"🎮"},
+{id:"affiliate",name:"AFFILIATE MARKETING",icon:"🛒"},
+{id:"writings",name:"SIMPLE WRITINGS",icon:"✍️"},
+{id:"editing",name:"EDITING JOBS",icon:"📝"},
+{id:"transcription",name:"TRANSCRIPTION",icon:"🎧"},
+{id:"translation",name:"TRANSLATION",icon:"🌍"}
+
+];
+
+
+/* PACKAGES */
+
+const packages=[
+
+{
+id:"lion",
+name:"LION",
+animal:"🦁",
+price:1000,
+desc:"STARTER",
+earning:"Entry Level",
+allowed:[
+"digital",
+"gaming",
+"affiliate",
+"writings"
+]
+},
+
+{
+id:"tiger",
+name:"TIGER",
+animal:"🐯",
+price:2500,
+desc:"ADVANCED",
+earning:"Growth Level",
+allowed:[
+"digital",
+"gaming",
+"affiliate",
+"writings",
+"editing"
+]
+},
+
+{
+id:"cheetah",
+name:"CHEETAH",
+animal:"🐆",
+price:3500,
+desc:"PREMIUM",
+earning:"Elite Level",
+allowed:[
+"digital",
+"gaming",
+"affiliate",
+"writings",
+"editing",
+"transcription",
+"translation"
+]
+},
+
+{
+id:"elephant",
+name:"ELEPHANT",
+animal:"🐘",
+price:5500,
+desc:"ULTIMATE",
+earning:"Full Access",
+allowed:[
+"digital",
+"gaming",
+"affiliate",
+"writings",
+"editing",
+"transcription",
+"translation"
+]
+}
+
+];
+
+let selectedPkg=packages[0];
+
+
+/* CURRENT PACKAGE */
+
+function getCurrentPkgObj(){
+
+let sources=[
+currentData?.package,
+currentData?.packageName,
+window.__PRE?.package,
+localStorage.getItem("DIAMINES_PACKAGE_"+getEmail()),
+localStorage.getItem("DIAMINES_PACKAGE")
+];
+
+let raw="";
+
+for(let s of sources){
+if(s && String(s).toLowerCase()!=="none"){
+raw=String(s);
+break;
+}
+}
+
+raw=raw.toLowerCase();
+
+let found=packages.find(x=>raw.includes(x.id));
+
+if(found) return found;
+
+let dep=getDep();
+
+if(dep>=5500) return packages[3];
+if(dep>=3500) return packages[2];
+if(dep>=2500) return packages[1];
+if(dep>=1000) return packages[0];
+
+return null;
+}
+
+function isDashboardLocked(){
+return !getCurrentPkgObj();
+}
+
+function updateDashboardLock(){
+
+let e=getEmail();
+
+if(!e) return;
+
+localStorage.setItem(
+"DIAMINES_DASHBOARD_ALLOWED_"+e,
+isDashboardLocked()?"false":"true"
+);
+
+}
+
+
+/* DASHBOARD LINK */
+
+document.getElementById("dashLink").addEventListener("click",(ev)=>{
+
+if(isDashboardLocked()){
+
+ev.preventDefault();
+
+alert("🔒 Activate a package first!");
+
+return false;
+
+}
+
+});
+
+
+/* RENDER PAGE */
+
+window.render=()=>{
+
+updateWelcome();
+
+document.getElementById("mainBal").innerText=
+"KES "+getBal().toLocaleString();
+
+document.getElementById("totalDep").innerText=
+"KES "+getDep().toLocaleString();
+
+let cur=getCurrentPkgObj();
+
+document.getElementById("curPkg").innerText=
+cur?cur.animal+" "+cur.name:"NONE";
+
+
+/* STATUS */
+
+if(cur){
+
+document.getElementById("statusBox").innerHTML=`
+
+<div style="
+background:#064e3b;
+border:1px solid #22c55e;
+border-radius:13px;
+padding:13px;
+text-align:center;
+color:#4ade80;
+font-size:12px;
+font-weight:900">
+
+✅ ACCOUNT ACTIVE - ${cur.animal} ${cur.name}
+
+</div>`;
+
+}else{
+
+document.getElementById("statusBox").innerHTML=`
+
+<div style="
+background:#fff7df;
+border:1px solid #facc15;
+border-radius:13px;
+padding:12px;
+text-align:center;
+color:#925c00;
+font-size:11px;
+font-weight:800">
+
+🔒 YOUR ACCOUNT IS NOT ACTIVE. CHOOSE A PACKAGE TO GET STARTED.
+
+</div>`;
+
+}
+
+updateDashboardLock();
+
+
+/* PACKAGE CARDS */
+
+let html="";
+
+packages.forEach(p=>{
+
+let currPkg=getCurrentPkgObj();
+
+let isCurrent=currPkg && currPkg.id===p.id;
+
+let isLower=currPkg && p.price<currPkg.price;
+
+let diff=currPkg
+?p.price-currPkg.price
+:p.price;
+
+let btnClass="pkg-btn-active";
+
+let btnText=`ACTIVATE ${p.name}`;
+
+let btnDisabled=false;
+
+let label="";
+
+if(isCurrent){
+
+btnClass="pkg-btn-current";
+btnText=`✅ ${p.name} ACTIVE`;
+btnDisabled=true;
+
+}else if(isLower){
+
+btnClass="pkg-btn-current";
+btnText="🔒 LOWER PACKAGE";
+btnDisabled=true;
+
+}else if(currPkg && diff>0){
+
+btnClass="pkg-btn-upgrade";
+
+btnText=`⬆️ UPGRADE - KES ${diff}`;
+
+label=`
+<span style="
+font-size:8px;
+background:#facc15;
+color:#000;
+padding:3px 6px;
+border-radius:5px;
+font-weight:900">
+UPGRADE
+</span>`;
+
+}
+
+
+/* OPPORTUNITIES */
+
+let jobsHtml="";
+
+allJobsList.forEach(j=>{
+
+let allowed=p.allowed.includes(j.id);
+
+jobsHtml+=`
+
+<div class="job-row ${allowed?"yes":"no"}">
+
+<span class="job-icon">${j.icon}</span>
+
+<span class="job-name">${j.name}</span>
+
+<span class="job-status">
+${allowed?"✅":"🔒"}
+</span>
+
+</div>`;
+
+});
+
+
+let isSelected=selectedPkg.id===p.id;
+
+html+=`
+
+<div class="pkg pkg-${p.id} ${isCurrent?"active":""} ${isSelected?"selected":""}"
+onclick="if(!isActivating) selectPkg('${p.id}')">
+
+<div class="pkg-head">
+
+<div class="pkg-animal">${p.animal}</div>
+
+<div class="pkg-rank">${p.desc}</div>
+
+</div>
+
+<div class="pkg-body">
+
+<div class="pkg-name">
+${p.name} PACKAGE
+</div>
+
+<div class="price">
+KSH. ${p.price.toLocaleString()}
+</div>
+
+<div class="opportunity">
+OPPORTUNITIES OFFERED
+</div>
+
+<div class="jobs-col">
+${jobsHtml}
+</div>
+
+<button
+class="pkg-btn ${btnClass}"
+id="btn-${p.id}"
+onclick="event.stopPropagation();activatePackage('${p.id}')"
+${btnDisabled?"disabled":""}>
+
+${btnText}
+
+</button>
+
+</div>
+
+</div>`;
+
+});
+
+document.getElementById("pkgList").innerHTML=html;
+
+};
+
+
+/* SELECT PACKAGE */
+
+window.selectPkg=(id)=>{
+
+selectedPkg=packages.find(x=>x.id===id);
+
+if(!isActivating) render();
+
+};
+
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth,async(user)=>{
+
+let pre=window.__PRE;
+
+if(!user && !pre){
+
+if(!getUser()?.email){
+location.href="login.html";
+}
+
+return;
+
+}
+
+let email=(
+user?.email||
+pre?.email||
+getUser()?.email||
+""
+).toLowerCase().trim();
+
+currentUser=user;
+
+if(!email) return;
+
+try{
+
+if(unsubEmail) unsubEmail();
+
+unsubEmail=onSnapshot(
+doc(db,"users",email),
+(snap)=>{
+
+if(snap.exists()){
+
+let data=snap.data();
+
+data.email=data.email||email;
+
+currentData={
+...(currentData||{}),
+...data
+};
+
+try{
+
+localStorage.setItem(
+"DIAMINES_CURRENT",
+JSON.stringify(currentData)
+);
+
+}catch(e){}
+
+render();
+
+}
+
+}
+);
+
+if(user?.uid){
+
+let snap=await getDoc(
+doc(db,"users",user.uid)
+);
+
+if(snap.exists()){
+
+let data=snap.data();
+
+currentData={
+...(currentData||{}),
+...data
+};
+
+render();
+
+}
+
+}
+
+}catch(e){
+
+console.error(e);
+
+}
+
+render();
+
+});
+
+
+/* MANUAL M-PESA DEPOSIT */
+/* SAME MANUAL DEPOSIT METHOD */
+
+window.submitManualDeposit=async()=>{
+
+let phone=document.getElementById("depPhone").value.trim();
+
+let code=document.getElementById("depCode").value.trim().toUpperCase();
+
+let amount=Number(
+document.getElementById("depAmount").value
+);
+
+let email=getEmail();
+
+if(!email){
+alert("Login again");
+return;
+}
+
+if(phone.length<9){
+alert("Enter your M-Pesa phone number");
+return;
+}
+
+if(code.length<8){
+alert("Enter a valid M-Pesa code");
+return;
+}
+
+if(amount<100){
+alert("Minimum deposit is KES 100");
+return;
+}
+
+let btn=document.getElementById("depositBtn");
+
+btn.innerText="⏳ SUBMITTING...";
+btn.disabled=true;
+
+try{
+
+let payload={
+
+email:email,
+phone:phone,
+mpesaCode:code,
+amount:amount,
+status:"pending",
+targetPhone:"0748374704",
+createdAt:new Date().toISOString(),
+timestamp:serverTimestamp()
+
+};
+
+await addDoc(
+collection(db,"depositRequests"),
+payload
+);
+
+await addDoc(
+collection(db,"deposits"),
+payload
+);
+
+await addDoc(
+collection(db,"mpesaDeposits"),
+payload
+);
+
+document.getElementById("succTitle").innerText=
+"REQUEST SENT! ⏳";
+
+document.getElementById("succMsg").innerHTML=`
+
+Your deposit of
+<b style="color:#facc15">KES ${amount.toLocaleString()}</b>
+has been submitted for verification.
+
+<br><br>
+
+Transaction Code: <b>${code}</b>
+
+<br><br>
+
+Your balance will update after admin approval.
+
+`;
+
+document.getElementById("succCode").innerText=
+code+" - PENDING";
+
+document.getElementById("succModal").classList.add("show");
+
+document.getElementById("depCode").value="";
+document.getElementById("depAmount").value="";
+
+btn.innerText="✅ SUBMIT FOR APPROVAL";
+btn.disabled=false;
+
+}catch(e){
+
+alert("Error: "+e.message);
+
+btn.innerText="✅ SUBMIT FOR APPROVAL";
+btn.disabled=false;
+
+}
+
+};
+
+
+/* ACTIVATE PACKAGE */
+
+window.activatePackage=async(pkgId)=>{
+
+if(isActivating) return;
+
+if(pkgId){
+
+selectedPkg=packages.find(x=>x.id===pkgId)||selectedPkg;
+
+}
+
+let email=getEmail();
+
+if(!email){
+
+alert("Please login again");
+return;
+
+}
+
+let curr=getCurrentPkgObj();
+
+let currPrice=curr?curr.price:0;
+
+let toPay=selectedPkg.price-currPrice;
+
+if(toPay<=0){
+
+if(curr && curr.id===selectedPkg.id){
+
+alert("You already have "+selectedPkg.name);
+
+return;
+
+}
+
+toPay=selectedPkg.price;
+
+}
+
+if(getBal()<toPay){
+
+alert(
+"Insufficient Balance! You need KES "+
+toPay+
+". Deposit more and wait for approval."
+);
+
+return;
+
+}
+
+isActivating=true;
+
+let finalBal=getBal()-toPay;
+
+if(finalBal<0) finalBal=0;
+
+
+/* UPDATE LOCAL ACCOUNT */
+
+localStorage.setItem(
+"DIAMINES_BAL_"+email,
+String(finalBal)
+);
+
+localStorage.setItem(
+"DIAMINES_PACKAGE_"+email,
+selectedPkg.id
+);
+
+localStorage.setItem(
+"DIAMINES_PACKAGE",
+selectedPkg.id
+);
+
+localStorage.setItem(
+"DIAMINES_DASHBOARD_ALLOWED_"+email,
+"true"
+);
+
+let u=getUser();
+
+if(u){
+
+u.balance=finalBal;
+u.package=selectedPkg.id;
+u.packageName=selectedPkg.id;
+
+localStorage.setItem(
+"DIAMINES_CURRENT",
+JSON.stringify(u)
+);
+
+}
+
+if(currentData){
+
+currentData.balance=finalBal;
+currentData.package=selectedPkg.id;
+currentData.packageName=selectedPkg.id;
+
+}
+
+render();
+
+
+/* SAVE TO FIREBASE */
+
+try{
+
+await setDoc(
+doc(db,"users",email),
+{
+
+email:email,
+package:selectedPkg.id,
+packageName:selectedPkg.id,
+balance:finalBal,
+accountBalance:finalBal,
+wallet:finalBal,
+isActive:true,
+activatedAt:new Date().toISOString()
+
+},
+{merge:true}
+);
+
+}catch(e){
+
+console.error("Email document update failed:",e);
+
+}
+
+try{
+
+if(currentUser?.uid){
+
+await setDoc(
+doc(db,"users",currentUser.uid),
+{
+
+email:email,
+package:selectedPkg.id,
+packageName:selectedPkg.id,
+balance:finalBal,
+accountBalance:finalBal,
+wallet:finalBal,
+isActive:true
+
+},
+{merge:true}
+);
+
+}
+
+}catch(e){
+
+console.error("UID document update failed:",e);
+
+}
+
+
+/* SUCCESS */
+
+document.getElementById("succTitle").innerText=
+selectedPkg.animal+" "+selectedPkg.name+" ACTIVE!";
+
+document.getElementById("succMsg").innerHTML=`
+
+Congratulations!
+
+<br><br>
+
+You have successfully activated your
+<b style="color:#facc15">${selectedPkg.name}</b>
+package.
+
+<br><br>
+
+Amount Paid: <b>KES ${toPay.toLocaleString()}</b>
+
+<br><br>
+
+<span style="color:#22c55e">
+Your dashboard is now unlocked!
+</span>
+
+`;
+
+document.getElementById("succCode").innerText=
+selectedPkg.name+" PACKAGE";
+
+document.getElementById("succModal").classList.add("show");
+
+setTimeout(()=>{
+
+isActivating=false;
+
+render();
+
+},400);
+
+};
+
+
+/* SUCCESS MODAL BUTTON */
+
+document.getElementById("succOkBtn").addEventListener("click",()=>{
+
+document.getElementById("succModal").classList.remove("show");
+
+if(!isDashboardLocked()){
+
+location.href="dashboard.html";
+
+}
+
+});
+
+
+/* INITIAL DISPLAY */
+
+render();
+
+</script>
+
+</body>
+</html>
