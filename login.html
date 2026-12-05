@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIAMINES - Login</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui;
+}
+
+body{
+background:#070711;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+padding:16px;
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+/* SLOW, SMOOTH FALLING EMOJI BACKGROUND */
+
+.emoji-bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:0;
+}
+
+.boom{
+position:absolute;
+top:-60px;
+opacity:0;
+animation:emojiFall linear infinite;
+animation-timing-function:linear;
+filter:drop-shadow(0 0 12px rgba(250,204,21,.7));
+will-change:transform,opacity;
+user-select:none;
+backface-visibility:hidden;
+}
+
+@keyframes emojiFall{
+0%{
+opacity:0;
+transform:translate3d(0,-60px,0) scale(.7) rotate(-15deg);
+}
+
+10%{
+opacity:1;
+transform:translate3d(0,0,0) scale(1.1) rotate(8deg);
+}
+
+30%{
+opacity:1;
+transform:translate3d(0,30vh,0) scale(1) rotate(-8deg);
+}
+
+60%{
+opacity:.9;
+transform:translate3d(0,65vh,0) scale(1.05) rotate(10deg);
+}
+
+85%{
+opacity:.8;
+transform:translate3d(0,90vh,0) scale(.95) rotate(-8deg);
+}
+
+100%{
+opacity:0;
+transform:translate3d(0,110vh,0) scale(.8) rotate(15deg);
+}
+}
+
+/* WELCOME CHAMPION MESSAGE */
+
+.welcome-banner{
+width:100%;
+overflow:hidden;
+white-space:nowrap;
+text-align:center;
+margin-bottom:18px;
+padding:10px 4px;
+border-radius:10px;
+background:rgba(250,204,21,.08);
+border:1px solid rgba(250,204,21,.2);
+}
+
+.welcome-banner span{
+display:inline-block;
+color:#facc15;
+font-size:clamp(9px,2.8vw,11px);
+font-weight:1000;
+letter-spacing:.5px;
+text-shadow:0 0 12px rgba(250,204,21,.6);
+animation:welcomeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeGlow{
+from{text-shadow:0 0 5px rgba(250,204,21,.4);}
+to{text-shadow:0 0 18px rgba(250,204,21,1);}
+}
+
+/* LOGIN CARD */
+
+.box{
+position:relative;
+z-index:2;
+width:100%;
+max-width:380px;
+background:#111126;
+border:1px solid rgba(250,204,21,.3);
+border-radius:16px;
+padding:22px;
+box-shadow:
+0 20px 60px rgba(0,0,0,.5),
+0 0 25px rgba(250,204,21,.08);
+}
+
+/* OFFICIAL DIAMINES LOGO */
+
+.logo{
+text-align:center;
+margin-bottom:22px;
+}
+
+.logo-picture{
+width:155px;
+height:155px;
+margin:0 auto 13px;
+border-radius:18px;
+overflow:hidden;
+background:#070711;
+border:2px solid rgba(250,204,21,.8);
+box-shadow:
+0 0 15px rgba(250,204,21,.4),
+0 0 35px rgba(250,204,21,.2);
+}
+
+.logo-picture img{
+width:100%;
+height:100%;
+object-fit:contain;
+display:block;
+}
+
+/* LOGIN TEXT */
+
+.logo p{
+font-size:14px;
+color:#facc15;
+letter-spacing:3px;
+margin-top:8px;
+font-weight:1000;
+text-shadow:0 0 12px rgba(250,204,21,.5);
+}
+
+/* INPUT LABELS */
+
+.field-label{
+display:block;
+color:#facc15;
+font-size:12px;
+font-weight:900;
+letter-spacing:1.5px;
+margin-bottom:7px;
+}
+
+.input{
+width:100%;
+background:#1a1a35;
+border:1px solid #333;
+border-radius:10px;
+padding:13px 12px;
+color:#fff;
+margin-bottom:15px;
+outline:none;
+font-size:14px;
+}
+
+.input:focus{
+border-color:#facc15;
+box-shadow:0 0 0 3px rgba(250,204,21,.1);
+}
+
+/* SHOW PASSWORD */
+
+.show-password{
+display:flex;
+align-items:center;
+gap:9px;
+margin-top:-5px;
+margin-bottom:17px;
+font-size:12px;
+font-weight:700;
+color:#d6d6e5;
+cursor:pointer;
+}
+
+.show-password input{
+width:17px;
+height:17px;
+accent-color:#facc15;
+cursor:pointer;
+}
+
+/* LOGIN BUTTON */
+
+.btn{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:none;
+font-weight:800;
+cursor:pointer;
+background:linear-gradient(135deg,#facc15,#ffb700);
+color:#000;
+font-size:15px;
+box-shadow:0 6px 20px rgba(250,204,21,.3);
+margin-top:6px;
+transition:.2s;
+}
+
+.btn:active{transform:scale(.98);}
+
+.btn:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+/* MESSAGES */
+
+.msg{
+display:none;
+padding:11px;
+border-radius:10px;
+font-size:12px;
+margin-bottom:12px;
+text-align:center;
+font-weight:600;
+}
+
+.msg.err{
+background:rgba(255,23,68,.15);
+border:1px solid #ff1744;
+color:#ffb3c1;
+display:block;
+}
+
+.msg.ok{
+background:rgba(0,230,118,.15);
+border:1px solid #00e676;
+color:#86efac;
+display:block;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot{
+color:#facc15;
+font-size:11px;
+text-align:right;
+margin:-4px 0 14px;
+cursor:pointer;
+display:block;
+text-decoration:none;
+font-weight:700;
+}
+
+.forgot:hover{text-decoration:underline;}
+
+/* SIGNUP */
+
+.signup{
+text-align:center;
+margin-top:20px;
+font-size:12px;
+color:#aaaabe;
+}
+
+.signup a{
+color:#facc15;
+text-decoration:none;
+font-weight:900;
+letter-spacing:.5px;
+}
+
+.signup a:hover{
+text-decoration:underline;
+color:#fff;
+}
+
+/* BEAUTIFUL POPUPS */
+
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(8px);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+animation:fadeIn .3s ease;
+}
+
+.popupBox{
+background:linear-gradient(145deg,#1a1a35,#111126);
+border:1px solid rgba(250,204,21,.3);
+border-radius:20px;
+padding:26px 22px;
+max-width:340px;
+text-align:center;
+width:90%;
+box-shadow:
+0 25px 80px rgba(0,0,0,.6),
+0 0 0 1px rgba(250,204,21,.1),
+0 0 40px rgba(250,204,21,.15);
+animation:popUp .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+.popupIcon{
+width:56px;
+height:56px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 14px;
+font-size:26px;
+}
+
+.popupIcon.success{
+background:linear-gradient(135deg,#00e676,#00c853);
+box-shadow:0 8px 20px rgba(0,230,118,.4);
+}
+
+.popupIcon.error{
+background:linear-gradient(135deg,#ff1744,#d50000);
+box-shadow:0 8px 20px rgba(255,23,68,.4);
+}
+
+.popupIcon.info{
+background:linear-gradient(135deg,#facc15,#ffb700);
+box-shadow:0 8px 20px rgba(250,204,21,.4);
+}
+
+.popupTitle{
+font-size:18px;
+font-weight:900;
+margin-bottom:8px;
+letter-spacing:.5px;
+}
+
+.popupText{
+color:#c7c7d7;
+font-size:13px;
+line-height:1.5;
+margin-bottom:18px;
+font-weight:500;
+}
+
+.popupBtn{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+font-weight:800;
+cursor:pointer;
+font-size:14px;
+transition:.2s;
+}
+
+.popupBtn:active{transform:scale(.97);}
+
+.popupBtn.gold{
+background:linear-gradient(135deg,#facc15,#ffb700);
+color:#000;
+box-shadow:0 6px 18px rgba(250,204,21,.35);
+}
+
+.popupBtn.red{
+background:linear-gradient(135deg,#ff1744,#ff5252);
+color:#fff;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+@keyframes popUp{
+from{opacity:0;transform:scale(.85) translateY(10px);}
+to{opacity:1;transform:scale(1) translateY(0);}
+}
+
+/* MOBILE ADJUSTMENT */
+
+@media(max-width:400px){
+.box{padding:18px;}
+.logo-picture{width:140px;height:140px;}
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+.boom{
+animation:none;
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FALLING EMOJI BACKGROUND -->
+
+<div class="emoji-bg" id="emojiBg"></div>
+
+<!-- LOGIN CARD -->
+
+<div class="box">
+
+<!-- OFFICIAL LOGO -->
+
+<div class="logo">
+
+<div class="logo-picture">
+<img src="logo.png" alt="DIAMINES AGENCIES Logo">
+</div>
+
+<p>LOGIN TO DIAMINES</p>
+
+</div>
+
+<!-- WELCOME MESSAGE -->
+
+<div class="welcome-banner">
+<span>WELCOME CHAMPION, LET'S EARN NOW 🥳🥳</span>
+</div>
+
+<div id="msg" class="msg" style="display:none"></div>
+
+<!-- EMAIL -->
+
+<label class="field-label" for="user">EMAIL</label>
+
+<input
+id="user"
+class="input"
+placeholder="Username or Email"
+autocomplete="username"
+>
+
+<!-- PASSWORD -->
+
+<label class="field-label" for="password">PASSWORD</label>
+
+<input
+id="password"
+type="password"
+class="input"
+placeholder="Enter your password"
+autocomplete="current-password"
+>
+
+<!-- SHOW PASSWORD -->
+
+<label class="show-password">
+<input type="checkbox" id="showPassword">
+<span>Show Password</span>
+</label>
+
+<a class="forgot" id="forgotLink">Forgot Password?</a>
+
+<button class="btn" id="loginBtn">LOGIN</button>
+
+<!-- SIGNUP -->
+
+<p class="signup">
+Don't have an account?
+<a href="https://golden-eagle-e8gw.onrender.com/register">SIGNUP HERE</a>
+</p>
+
+</div>
+
+<script type="module">
+
+/* RANDOM FALLING EMOJIS */
+
+const emojiBg = document.getElementById('emojiBg');
+
+const emojis = [
+'🥳','🧨','🎊','🎉','✨','💰','💸','💲'
+];
+
+function createEmoji(){
+
+const emoji = document.createElement('span');
+
+emoji.className = 'boom';
+
+emoji.textContent =
+emojis[Math.floor(Math.random()*emojis.length)];
+
+emoji.style.left = Math.random()*96+'%';
+
+/* SMALLER EMOJI SIZE: 15–25PX */
+
+emoji.style.fontSize =
+(15+Math.random()*10)+'px';
+
+/* SMOOTH FALLING SPEED: 12–17 SECONDS */
+
+emoji.style.animationDuration =
+(12+Math.random()*5)+'s';
+
+emoji.style.animationDelay =
+Math.random()*6+'s';
+
+emojiBg.appendChild(emoji);
+
+emoji.addEventListener('animationend',()=>{
+
+emoji.remove();
+
+createEmoji();
+
+});
+
+}
+
+/* CREATE 75 CONTINUOUS FALLING EMOJIS */
+
+for(let i=0;i<75;i++){
+createEmoji();
+}
+
+/* SHOW / HIDE PASSWORD */
+
+document.getElementById('showPassword').addEventListener('change',function(){
+
+document.getElementById('password').type =
+this.checked ? 'text' : 'password';
+
+});
+
+/* FIREBASE */
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+getDoc,
+collection,
+query,
+where,
+getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+sendPasswordResetEmail,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyB6QxzDFhIIHwt6TTZla6g4m-FaJdMol6M",
+authDomain: "diamines-agencies.firebaseapp.com",
+projectId: "diamines-agencies",
+storageBucket: "diamines-agencies.firebasestorage.app",
+messagingSenderId: "438413306857",
+appId: "1:438413306857:web:3c7f736794be6a49b0f978"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+/* SHOW MESSAGE */
+
+function showMsg(t,ok){
+
+let m=document.getElementById('msg');
+
+m.innerText=t;
+
+m.className=ok?'msg ok':'msg err';
+
+m.style.display='block';
+
+}
+
+/* BEAUTIFUL POPUP */
+
+function showPopup(type,title,msg){
+
+let icon=type==='success'?'✅':type==='error'?'❌':'📧';
+
+let iconClass=type==='success'?'success':type==='error'?'error':'info';
+
+let titleColor=type==='error'?'#ff8da1':'#facc15';
+
+let btnClass=type==='error'?'red':'gold';
+
+let d=document.createElement('div');
+
+d.className='popup';
+
+d.innerHTML=`
+<div class="popupBox">
+<div class="popupIcon ${iconClass}">${icon}</div>
+<h2 class="popupTitle" style="color:${titleColor}">${title}</h2>
+<p class="popupText">${msg}</p>
+<button class="popupBtn ${btnClass}">OK, Got it</button>
+</div>`;
+
+d.querySelector('.popupBtn').addEventListener('click',()=>{
+d.remove();
+});
+
+d.addEventListener('click',(e)=>{
+if(e.target===d)d.remove();
+});
+
+document.body.appendChild(d);
+
+}
+
+/* SAVE USER SESSION */
+
+function saveSession(userData,uid){
+
+localStorage.setItem('DIAMINES_CURRENT',JSON.stringify(userData));
+
+localStorage.setItem('DIAMINES_CURRENT_USER',JSON.stringify(userData));
+
+localStorage.setItem('DIAMINES_CURRENT_EMAIL',userData.email.toLowerCase());
+
+localStorage.setItem('DIAMINES_CURRENT_UID',uid);
+
+localStorage.setItem('username',userData.username);
+
+localStorage.setItem('email',userData.email);
+
+}
+
+/* FETCH USER DATA */
+
+async function fetchUserData(uid,emailLower){
+
+try{
+
+let s=await getDoc(doc(db,"users",uid));
+
+if(s.exists())return s.data();
+
+}catch(e){}
+
+try{
+
+let s2=await getDoc(doc(db,"users",emailLower));
+
+if(s2.exists())return s2.data();
+
+}catch(e){}
+
+try{
+
+let q=query(
+collection(db,"users"),
+where("email","==",emailLower)
+);
+
+let qs=await getDocs(q);
+
+if(!qs.empty)return qs.docs[0].data();
+
+}catch(e){}
+
+return null;
+
+}
+
+/* FIND EMAIL USING USERNAME */
+
+async function resolveEmailFromInput(input){
+
+input=input.trim().toLowerCase();
+
+if(input.includes('@'))return input;
+
+try{
+
+const usersRef=collection(db,"users");
+
+let q1=query(
+usersRef,
+where("usernameLower","==",input)
+);
+
+let s1=await getDocs(q1);
+
+if(!s1.empty)
+return String(s1.docs[0].data().email).toLowerCase();
+
+let allSnap=await getDocs(usersRef);
+
+let found=null;
+
+allSnap.forEach(docSnap=>{
+
+if(String(docSnap.data().username||'').toLowerCase()===input){
+
+found=String(docSnap.data().email).toLowerCase();
+
+}
+
+});
+
+if(found)return found;
+
+}catch(e){}
+
+return null;
+
+}
+
+/* FORGOT PASSWORD */
+
+document.getElementById('forgotLink').onclick=async()=>{
+
+let u=document.getElementById('user').value.trim();
+
+if(!u){
+
+u=prompt("Enter your username or email to reset:");
+
+if(!u)return;
+
+}
+
+const loginBtn=document.getElementById('loginBtn');
+
+loginBtn.disabled=true;
+
+loginBtn.innerText="Sending Email...";
+
+let emailToReset=await resolveEmailFromInput(u);
+
+if(!emailToReset){
+
+showMsg('❌ Account not found. Please check username or email.');
+
+showPopup(
+'error',
+'Account Not Found',
+'We could not find your account. Try using your email address instead.'
+);
+
+loginBtn.disabled=false;
+
+loginBtn.innerText="LOGIN";
+
+return;
+
+}
+
+try{
+
+await sendPasswordResetEmail(auth,emailToReset);
+
+showPopup(
+'info',
+'Email Sent!',
+'We have sent a password reset link to '+emailToReset+'. Please check your inbox and spam folder.'
+);
+
+showMsg('✅ Reset email sent to '+emailToReset,true);
+
+}catch(err){
+
+if(err.code==='auth/user-not-found'){
+
+showPopup('error','Not Found','This email is not registered with DIAMINES.');
+
+showMsg('❌ Email not registered');
+
+}else if(err.code==='auth/too-many-requests'){
+
+showPopup('error','Too Many Requests','You requested too many times. Please wait 2 minutes and try again.');
+
+showMsg('❌ Please wait and try again');
+
+}else if(err.code==='auth/network-request-failed'){
+
+showPopup('error','Network Error','Check your internet connection and try again.');
+
+showMsg('❌ Check internet connection');
+
+}else{
+
+showPopup('error','Could Not Send','We could not send reset email right now. Please try again later.');
+
+showMsg('❌ Could not send email, try again');
+
+}
+
+}
+
+loginBtn.disabled=false;
+
+loginBtn.innerText="LOGIN";
+
+};
+
+/* LOGIN */
+
+document.getElementById('loginBtn').addEventListener('click',async()=>{
+
+const loginBtn=document.getElementById('loginBtn');
+
+if(loginBtn.innerText.includes('Sending'))return;
+
+let u=document.getElementById('user').value.trim();
+
+let p=document.getElementById('password').value;
+
+if(!u||!p)
+return showMsg('Please fill in all fields');
+
+loginBtn.disabled=true;
+
+loginBtn.innerText="Checking Account...";
+
+let emailToLogin=u.includes('@')?u.toLowerCase().trim():null;
+
+if(!emailToLogin){
+
+showMsg('Checking your account...',true);
+
+let resolved=await resolveEmailFromInput(u);
+
+if(resolved){
+
+emailToLogin=resolved;
+
+}else{
+
+showMsg('❌ Username not found. Try using your email.');
+
+showPopup(
+'error',
+'Username Not Found',
+'We could not find that username. Please try with your email address.'
+);
+
+loginBtn.disabled=false;
+
+loginBtn.innerText="LOGIN";
+
+return;
+
+}
+
+}
+
+showMsg('Logging in, please wait...',true);
+
+loginBtn.innerText="Logging In...";
+
+try{
+
+await signOut(auth).catch(()=>{});
+
+emailToLogin=emailToLogin.trim().toLowerCase();
+
+const cred=await signInWithEmailAndPassword(
+auth,
+emailToLogin,
+p
+);
+
+const uid=cred.user.uid;
+
+let userData=await fetchUserData(uid,emailToLogin);
+
+if(!userData){
+
+userData={
+email:emailToLogin,
+username:emailToLogin.split('@')[0],
+balance:0,
+totalDeposit:0,
+isActivated:false
+};
+
+}
+
+/* ENSURE EMAIL EXISTS IN USER DATA */
+
+userData.email=userData.email||emailToLogin;
+
+userData.username=userData.username||emailToLogin.split('@')[0];
+
+saveSession(userData,uid);
+
+/* ACCOUNT STATUS CHECK */
+
+let deleted=(JSON.parse(
+localStorage.getItem('DIAMINES_DELETED_BLACKLIST')||'[]'
+)).map(x=>String(x).toLowerCase());
+
+let banned=(JSON.parse(
+localStorage.getItem('DIAMINES_BANNED')||'[]'
+)).map(x=>String(x).toLowerCase());
+
+if(deleted.includes(emailToLogin)){
+
+showPopup(
+'error',
+'Account Deleted',
+'Your account was permanently deleted. Contact support.'
+);
+
+loginBtn.disabled=false;
+
+loginBtn.innerText="LOGIN";
+
+return;
+
+}
+
+if(banned.includes(emailToLogin)){
+
+showPopup(
+'error',
+'Account On Hold',
+'Your account is currently on hold. Please contact support.'
+);
+
+loginBtn.disabled=false;
+
+loginBtn.innerText="LOGIN";
+
+return;
+
+}
+
+/* MEMBERSHIP STATUS */
+
+let isActivated=
+userData.isActivated||
+userData.isMembershipActive||
+userData.membershipActive||
+false;
+
+let totalDeposit=Number(
+userData.totalDeposit||userData.balance||0
+);
+
+let localActive=
+localStorage.getItem('DIAMINES_MEMBERSHIP_'+emailToLogin)==='active';
+
+/* SUCCESS */
+
+showPopup(
+'success',
+'Welcome Back!',
+'Hello '+userData.username+'! Opening your account...'
+);
+
+showMsg('✅ Welcome '+userData.username+'! Redirecting...',true);
+
+/* REDIRECT */
+
+setTimeout(()=>{
+
+if(!isActivated&&!localActive&&totalDeposit<1){
+
+location.href='membership.html';
+
+}else{
+
+location.href='dashboard.html';
+
+}
+
+},900);
+
+}catch(err){
+
+if(
+err.code==='auth/invalid-credential'||
+err.code==='auth/wrong-password'||
+err.code==='auth/user-not-found'
+){
+
+showMsg('❌ Wrong username/email or password');
+
+showPopup(
+'error',
+'Login Failed',
+'Wrong email or password. Please check and try again. If you just reset, type your new password carefully.'
+);
+
+}else if(err.code==='auth/too-many-requests'){
+
+showMsg('❌ Too many attempts. Wait a minute.');
+
+showPopup(
+'error',
+'Too Many Attempts',
+'You tried too many times. Please wait 1 minute and try again.'
+);
+
+}else if(err.code==='auth/network-request-failed'){
+
+showMsg('❌ No internet connection');
+
+showPopup(
+'error',
+'Network Error',
+'Please check your internet and try again.'
+);
+
+}else{
+
+showMsg('❌ Wrong username/email or password');
+
+showPopup(
+'error',
+'Login Failed',
+'Unable to login. Please check your details and try again.'
+);
+
+}
+
+loginBtn.disabled=false;
+
+loginBtn.innerText="LOGIN";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
