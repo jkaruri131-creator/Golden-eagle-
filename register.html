@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIAMINES AGENCIES - Register</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#070711;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.box{width:100%;max-width:380px;background:#111126;border:1px solid #222;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.logo{text-align:center;margin-bottom:16px}
+.logo h1{font-size:28px;font-weight:900;letter-spacing:2px;color:#facc15;text-shadow:0 0 20px rgba(250,204,21,.4)}
+.logo p{font-size:10px;color:#8b8ba7;letter-spacing:3px;margin-top:2px}
+.input{width:100%;background:#1a1a35;border:1px solid #333;border-radius:10px;padding:13px 12px;color:#fff;margin-bottom:12px;outline:none;font-size:14px}
+.input:focus{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.1)}
+.btn{width:100%;padding:14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#facc15,#ffb700);color:#000;font-size:15px;box-shadow:0 6px 20px rgba(250,204,21,.3);margin-top:6px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.msg{display:none;padding:10px;border-radius:8px;font-size:11px;margin-bottom:12px;text-align:center}
+.msg.err{background:rgba(255,23,68,.15);border:1px solid #ff1744;color:#ff8da1;display:block}
+.msg.ok{background:rgba(0,230,118,.15);border:1px solid #00e676;color:#86efac;display:block}
+.msg.warn{background:rgba(250,204,21,.12);border:1px solid #facc15;color:#fde68a;display:block}
+.ref-tag{display:none;background:rgba(250,204,21,.1);border:1px dashed #facc15;border-radius:8px;padding:8px 10px;font-size:10px;color:#facc15;margin-bottom:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo"><h1>DIAMINES</h1><p>CREATE ACCOUNT</p></div>
+  <div id="refTag" class="ref-tag"></div>
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
+  <input id="username" class="input" placeholder="Username" autocomplete="username">
+  <input id="email" class="input" placeholder="Email" type="email" autocomplete="email">
+  <input id="password" class="input" placeholder="Password" type="password" autocomplete="new-password">
+  <input id="cpassword" class="input" placeholder="Confirm Password" type="password" autocomplete="new-password">
+  <button class="btn" id="regBtn" type="button">REGISTER</button>
+  <p style="text-align:center;margin-top:14px;font-size:11px;color:#8b8ba7">Already have account? <a href="login.html" style="color:#facc15;text-decoration:none;font-weight:700">Login</a></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import emailjs from "https://esm.sh/@emailjs/browser@4";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB6QxzDFhIIHwt6TTZla6g4m-FaJdMol6M",
+  authDomain: "diamines-agencies.firebaseapp.com",
+  projectId: "diamines-agencies",
+  storageBucket: "diamines-agencies.firebasestorage.app",
+  messagingSenderId: "438413306857",
+  appId: "1:438413306857:web:3c7f736794be6a49b0f978"
+};
+
+// EmailJS settings supplied for the DIAMINES AGENCIES welcome template.
+const EMAILJS_SERVICE_ID = "service_p025r3k";
+const EMAILJS_TEMPLATE_ID = "template_1hjp70t";
+const EMAILJS_PUBLIC_KEY = "Lk_eLLs1st2EvuYMu";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("cpassword");
+const registerButton = document.getElementById("regBtn");
+
+const urlRef = new URLSearchParams(window.location.search).get("ref");
+if (urlRef) {
+  const raw = urlRef.trim();
+  localStorage.setItem("DIAMINES_PENDING_REF", raw);
+  const refTag = document.getElementById("refTag");
+  refTag.style.display = "block";
+  refTag.textContent = "🔗 Invited by: " + raw;
+}
+
+function showMsg(message, type = "err") {
+  const element = document.getElementById("msg");
+  element.textContent = message;
+  element.className = "msg " + type;
+  element.style.display = "block";
+}
+
+function setRegisterButton(disabled, text) {
+  registerButton.disabled = disabled;
+  registerButton.textContent = text;
+}
+
+async function findParentEmail(refRaw) {
+  if (!refRaw) return { email: null, username: null };
+
+  const ref = refRaw.trim();
+  const refLow = ref.toLowerCase();
+  const refUp = ref.toUpperCase();
+  const usersRef = collection(db, "users");
+
+  if (refLow.includes("@")) return { email: refLow, username: refLow.split("@")[0] };
+
+  const local = localStorage.getItem("DIAMINES_REF_MAP_" + refUp)
+    || localStorage.getItem("DIAMINES_REF_MAP_" + refLow)
+    || localStorage.getItem("DIAMINES_REF_MAP_" + ref);
+  if (local) return { email: local.toLowerCase(), username: refLow };
+
+  try {
+    const s = await getDocs(query(usersRef, where("username", "==", ref)));
+    if (!s.empty) return { email: String(s.docs[0].data().email || "").toLowerCase(), username: s.docs[0].data().username };
+  } catch (error) { console.warn("Referral username lookup failed:", error); }
+
+  try {
+    const s = await getDocs(query(usersRef, where("username", "==", refLow)));
+    if (!s.empty) return { email: String(s.docs[0].data().email || "").toLowerCase(), username: s.docs[0].data().username };
+  } catch (error) { console.warn("Referral lowercase lookup failed:", error); }
+
+  try {
+    const s = await getDocs(query(usersRef, where("usernameLower", "==", refLow)));
+    if (!s.empty) return { email: String(s.docs[0].data().email || "").toLowerCase(), username: s.docs[0].data().username };
+  } catch (error) { console.warn("Referral usernameLower lookup failed:", error); }
+
+  try {
+    const s = await getDocs(query(usersRef, where("refCode", "==", refUp)));
+    if (!s.empty) return { email: String(s.docs[0].data().email || "").toLowerCase(), username: s.docs[0].data().username };
+  } catch (error) { console.warn("Referral code lookup failed:", error); }
+
+  try {
+    const all = await getDocs(usersRef);
+    for (const d of all.docs) {
+      const data = d.data();
+      const uname = String(data.username || "").toLowerCase();
+      const unameLow = String(data.usernameLower || "").toLowerCase();
+      const email = String(data.email || "").toLowerCase();
+      const code = String(data.refCode || "").toUpperCase();
+      if (uname === refLow || unameLow === refLow || email === refLow || code === refUp) {
+        return { email, username: data.username || refLow };
+      }
+    }
+  } catch (error) { console.warn("Referral fallback lookup failed:", error); }
+
+  return { email: null, username: null };
+}
+
+async function sendWelcomeEmail(memberEmail, memberUsername) {
+  // These variable names must match the fields in the EmailJS template.
+  return emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    {
+      to_email: memberEmail,
+      username: memberUsername
+    },
+    { publicKey: EMAILJS_PUBLIC_KEY }
+  );
+}
+
+registerButton.addEventListener("click", async () => {
+  const u = usernameInput.value.trim();
+  const e = emailInput.value.trim().toLowerCase();
+  const p = passwordInput.value;
+  const cp = confirmPasswordInput.value;
+  const pendingRefRaw = localStorage.getItem("DIAMINES_PENDING_REF") || "";
+
+  if (!u || !e || !p || !cp) { showMsg("Please fill all fields."); return; }
+  if (p !== cp) { showMsg("Passwords do not match."); return; }
+  if (p.length < 6) { showMsg("Password must be at least 6 characters."); return; }
+  if (u.length < 3) { showMsg("Username must be at least 3 characters."); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { showMsg("Please enter a valid email address."); return; }
+
+  setRegisterButton(true, "Creating Account...");
+
+  try {
+    const usersRef = collection(db, "users");
+    showMsg("Checking account details...", "ok");
+
+    const emailSnap = await getDocs(query(usersRef, where("email", "==", e)));
+    if (!emailSnap.empty) {
+      showMsg("Email already exists. Please log in.");
+      setRegisterButton(false, "REGISTER");
+      return;
+    }
+
+    const allForCheck = await getDocs(usersRef);
+    const usernameExists = allForCheck.docs.some(d => String(d.data().username || "").toLowerCase() === u.toLowerCase());
+    if (usernameExists) {
+      showMsg("Username already taken. Please choose another.");
+      setRegisterButton(false, "REGISTER");
+      return;
+    }
+
+    showMsg("Creating your account, please wait...", "ok");
+    const parentInfo = await findParentEmail(pendingRefRaw);
+    const parentEmail = parentInfo.email;
+    const parentUsername = parentInfo.username;
+
+    setRegisterButton(true, "Finalizing...");
+    const cred = await createUserWithEmailAndPassword(auth, e, p);
+    const uid = cred.user.uid;
+    const myCode = (u.toUpperCase().replace(/[^A-Z0-9]/g, "").substring(0, 5) || "DIAM")
+      + Math.floor(1000 + Math.random() * 9000);
+
+    const userData = {
+      uid,
+      username: u,
+      usernameLower: u.toLowerCase(),
+      email: e,
+      refCode: myCode,
+      myCode,
+      parent: parentEmail ? parentEmail.toLowerCase() : null,
+      parentUsername: parentUsername || null,
+      upline: parentEmail ? parentEmail.toLowerCase() : "Official",
+      referrer: parentEmail ? parentEmail.toLowerCase() : null,
+      referrerUsername: parentUsername || null,
+      activated: false,
+      commissionPaid: false,
+      joined: new Date().toISOString(),
+      balance: 0,
+      totalDeposit: 0,
+      refCommission: 0,
+      totalRefEarnings: 0,
+      package: "none"
+    };
+
+    // Save the account first. An email problem must never undo registration.
+    await setDoc(doc(db, "users", uid), userData);
+
+    if (parentEmail && parentEmail.toLowerCase() !== e) {
+      try {
+        await setDoc(doc(db, "referrals", uid), {
+          parent: parentEmail.toLowerCase(),
+          parentUsername: parentUsername || pendingRefRaw,
+          child: e,
+          childUsername: u,
+          childUid: uid,
+          parentCode: pendingRefRaw,
+          date: new Date(),
+          createdAt: new Date().toISOString(),
+          package: "none"
+        });
+
+        const relations = JSON.parse(localStorage.getItem("DIAMINES_REF_RELATIONS") || "[]");
+        relations.push({ parent: parentEmail.toLowerCase(), child: e, date: new Date().toISOString() });
+        localStorage.setItem("DIAMINES_REF_RELATIONS", JSON.stringify(relations));
+      } catch (referralError) {
+        console.warn("Referral record could not be saved:", referralError);
+      }
+    }
+
+    localStorage.setItem("DIAMINES_CURRENT", JSON.stringify(userData));
+    localStorage.setItem("DIAMINES_CURRENT_USER", JSON.stringify(userData));
+    localStorage.setItem("DIAMINES_USERNAME_" + e, u.toLowerCase());
+    localStorage.setItem("DIAMINES_REF_MAP_" + myCode, e);
+    localStorage.setItem("DIAMINES_REF_MAP_" + myCode.toLowerCase(), e);
+    localStorage.setItem("DIAMINES_REF_MAP_" + u.toLowerCase(), e);
+
+    const allUsers = JSON.parse(localStorage.getItem("DIAMINES_ALL_USERS") || "[]");
+    allUsers.push({ ...userData, id: Date.now() });
+    localStorage.setItem("DIAMINES_ALL_USERS", JSON.stringify(allUsers));
+    localStorage.removeItem("DIAMINES_PENDING_REF");
+
+    // Send one welcome-email request for this successful registration.
+    let emailSent = false;
+    try {
+      await sendWelcomeEmail(e, u);
+      emailSent = true;
+    } catch (emailError) {
+      console.error("Welcome email could not be sent:", emailError);
+    }
+
+    if (emailSent) {
+      showMsg("Account created! Your welcome email has been sent. Redirecting to login...", "ok");
+    } else {
+      showMsg("Account created successfully, but the welcome email could not be sent. Please check your email settings. Redirecting to login...", "warn");
+    }
+
+    setTimeout(() => { window.location.href = "login.html"; }, 2500);
+
+  } catch (err) {
+    console.error("Registration failed:", err);
+    if (err.code === "auth/network-request-failed") {
+      showMsg("Network error. Please check your internet connection and try again.");
+    } else if (err.code === "auth/email-already-in-use") {
+      showMsg("This email already has an account. Please log in.");
+    } else if (err.code === "auth/weak-password") {
+      showMsg("Your password is too weak. Use at least 6 characters.");
+    } else {
+      showMsg("Registration could not be completed. Please try again.");
+    }
+    setRegisterButton(false, "REGISTER");
+  }
+});
+</script>
+</body>
+</html>
